@@ -1,0 +1,58 @@
+# allowlist.yaml — Biała lista wyjątków dla Warstwy 3 (Presidio NLP)
+#
+# ZASADA KRYTYCZNA BEZPIECZEŃSTWA (RODO):
+# Ten plik dotyczy WYŁĄCZNIE Warstwy 3 (detekcja statystyczna NLP / Presidio).
+# allowlist.yaml NIGDY nie wyłącza Warstwy 2 (deterministyczne regexy + sumy kontrolne:
+# PESEL, NIP, REGON, IBAN/NRB, dowód osobisty, telefon, e-mail) ani Warstwy 1 (pseudonimizacja autorów).
+#
+# Użycie:
+# - exact: dopasowanie dokładne bez rozróżniania wielkości liter (case-insensitive)
+# - regex: wyrażenia regularne (case-insensitive) obsługujące polską odmianę / fleksję nazw domenowych,
+#          systemów, ról lub terminów technicznych błędnie klasyfikowanych przez model NER jako PERSON/LOCATION.
+
+exact:
+  - "Jira"
+  - "Confluence"
+  - "Presidio"
+  - "Refinement"
+  - "Sprint"
+  - "Backlog"
+  - "Kubernetes"
+  - "PostgreSQL"
+  - "REST API"
+  - "RODO"
+  - "KSeF"
+  - "NBP"
+  - "Elixir"
+  - "ePUAP"
+  - "ZUS"
+  - "US"
+  - "MF"
+  - "BIP"
+  - "Formularz"
+  - "Walidacja"
+  - "Generowanie"
+  - "Błąd"
+  - "Uwaga"
+  - "Numer"
+  - "Wnioskodawca"
+  - "Telefon kontaktowy"
+
+regex:
+  # Instytucje finansów publicznych (ochrona pełnej frazy, np. "Urząd Skarbowy w Olsztynie")
+  - '(?i)\bUrz[ąę]d\w*\s+Skarbow\w*(?:\s+w\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+)?\b'
+  - '(?i)\bMinisterstw\w*\s+Finans\w*\b'
+  - '(?i)\bFinans(?:y|ów|om|ami|ach)\b'
+  - '(?i)\bNBP\b'
+  # Przykład polskiej fleksji dla nazw systemów / modułów (np. ePUAP, ePUAP-ie, ePUAP-u, ePUAP-em)
+  - '(?i)\bePUAP(?:-[a-ząćęłńóśźż]+)?\b'
+  # Przykład polskiej fleksji dla terminów domenowych (np. KSeF, KSeF-ie, KSeF-u, KSeF-em)
+  - '(?i)\bKSeF(?:-[a-ząćęłńóśźż]+)?\b'
+  # Przykład fleksji nazwy roli/systemu (np. "Rejestr", "Rejestru", "Rejestrowi", "Rejestrem", "Rejestrze")
+  - '(?i)\bRejestr(?:u|owi|em|ze|y|ów|om|ami|ach)?\b'
+  # Przykład fleksji terminu "Budżet" (często mylony w tekstach formalnych)
+  - '(?i)\bBudże(?:t(?:u|owi|em|y|ów|om|ami|ach)?|cie)\b'
+  # System rozliczeniowy Elixir (np. "Elixir", "Elixiru", "Elixirem", "Elixirze")
+  - '(?i)\bElixir(?:u|owi|em|ze|y|ów|om|ami|ach)?\b'
+  # Przykład fleksji nazwy "Płatnik" (system rozliczeniowy)
+  - '(?i)\bPłatnik(?:a|owi|iem|u|ów|om|ami|ach)?\b'

@@ -1,0 +1,19 @@
+nlp_engine_name: spacy
+models:
+  - lang_code: pl
+    model_name: pl_core_news_lg
+
+ner_model_configuration:
+  model_to_presidio_entity_mapping:
+    persName: PERSON
+    placeName: LOCATION
+    geogName: LOCATION
+    orgName: ORGANIZATION
+    date: DATE_TIME
+    time: DATE_TIME
+  low_score_entity_names: []
+  low_confidence_score_multiplier: 0.4
+  labels_to_ignore:
+    - O
+    - date
+    - time

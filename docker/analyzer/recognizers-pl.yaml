@@ -1,0 +1,9 @@
+supported_languages:
+  - pl
+global_regex_flags: 26
+
+recognizers:
+  - name: SpacyRecognizer
+    supported_languages:
+      - pl
+    type: predefined

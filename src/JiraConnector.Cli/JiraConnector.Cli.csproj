@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>e7b4a9d2-6c31-4f8a-9b1e-2d5c8a7f4e10</UserSecretsId>
+    <RootNamespace>JiraConnector.Cli</RootNamespace>
+    <AssemblyName>JiraConnector.Cli</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Configuration, DI, Logging, HttpClient (all MIT) -->
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
+
+    <!-- CLI Parsing (MIT) -->
+    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+
+    <!-- Confluence XHTML -> Markdown (MIT) -->
+    <PackageReference Include="AngleSharp" Version="1.11.4" />
+    <PackageReference Include="ReverseMarkdown" Version="4.6.0" />
+
+    <!-- YAML parsing & frontmatter serialization (MIT) -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\allowlist.yaml" CopyToOutputDirectory="PreserveNewest" Link="allowlist.yaml" />
+  </ItemGroup>
+
+</Project>

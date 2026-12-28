@@ -1,0 +1,39 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+
+# NuGet / test artifacts
+*.nupkg
+TestResults/
+coverage*.xml
+coverage*.json
+
+# Application output & local data (never commit exported/quarantined/published data)
+output/
+_quarantine_images/
+_quarantine_attachments/
+ready_for_claude/
+published/
+
+# Secrets & local overrides (NEVER commit credentials)
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+.env
+.env.*
+*.pfx
+*.key
+*.pem
+
+# OS & Python cache files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
